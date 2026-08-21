@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sums Academy — Larkana, Bakrani</title>
+<meta name="description" content="Sums Academy, Larkana Bakrani — coaching in Computer, English, Math, Science, Biology and Physics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213d;
+    --ink-soft:#1f3358;
+    --paper:#f6f3ea;
+    --paper-dim:#efe9db;
+    --gold:#c98a2b;
+    --gold-deep:#a06f20;
+    --chalk-green:#243f34;
+    --chalk-green-deep:#1a2f27;
+    --line: rgba(20,33,61,.14);
+    --text:#26261f;
+    --text-soft:#5a5a4f;
+    --white:#fffdf8;
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--text);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin:0;
+  }
+  .code{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  section{position:relative;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,33,61,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; color:var(--ink);
+    font-size:19px; flex-shrink:0;
+  }
+  .brand-text .name{
+    font-family:'Fraunces',serif; font-weight:600; color:var(--white);
+    font-size:19px; line-height:1.1;
+  }
+  .brand-text .loc{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.12em;
+    text-transform:uppercase; color:#c8b98a; margin-top:2px;
+  }
+  nav.links{display:flex; gap:30px; align-items:center;}
+  nav.links a{
+    color:#e9e6da; font-size:14.5px; font-weight:500;
+    opacity:.88; transition:opacity .2s;
+  }
+  nav.links a:hover{opacity:1;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px; border-radius:2px;
+    font-weight:600; font-size:14px; cursor:pointer;
+    border:1px solid transparent; transition:transform .15s ease, background .2s;
+  }
+  .btn-gold{background:var(--gold); color:var(--ink);}
+  .btn-gold:hover{background:#dc9c39; transform:translateY(-1px);}
+  .btn-ghost{border-color:rgba(255,255,255,.35); color:#fff;}
+  .btn-ghost:hover{border-color:#fff;}
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:88vh; display:flex; align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(15,24,45,.35) 0%, rgba(13,20,38,.55) 45%, rgba(11,16,30,.94) 100%),
+      url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1800&q=80&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    padding:120px 0 64px;
+    max-width:1180px; margin:0 auto; width:100%;
+    padding-left:28px; padding-right:28px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block;}
+  .hero h1{
+    color:#fbf8f0; font-size:clamp(2.4rem, 5.4vw, 4.1rem);
+    line-height:1.04; max-width:820px; font-weight:600;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--gold); font-weight:500;
+  }
+  .hero p.lead{
+    color:#d8d4c5; font-size:17px; max-width:520px; margin-top:22px; line-height:1.65;
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
+
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(255,255,255,.14);
+    margin-top:56px; padding-top:28px;
+    max-width:760px;
+  }
+  .stat-strip div{padding-right:14px;}
+  .stat-strip .num{
+    font-family:'Fraunces',serif; font-size:2rem; color:var(--gold); font-weight:600;
+  }
+  .stat-strip .lab{
+    font-size:12.5px; color:#c7c3b4; margin-top:4px; letter-spacing:.02em;
+  }
+
+  /* ---------- CHALK STRIP (signature) ---------- */
+  .chalk{
+    background:var(--chalk-green);
+    background-image:
+      radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:5px 5px;
+    padding:30px 0;
+    border-top:6px solid var(--chalk-green-deep);
+    border-bottom:6px solid var(--chalk-green-deep);
+    overflow:hidden;
+  }
+  .chalk-track{
+    display:flex; gap:52px; white-space:nowrap;
+    font-family:'Caveat',cursive; font-size:2.1rem; color:#eef0e4;
+    animation:scroll 26s linear infinite;
+  }
+  .chalk-track span{opacity:.92;}
+  .chalk-track span::after{content:"•"; margin-left:52px; color:var(--gold); opacity:.7;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .chalk-track{animation:none;}
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section{padding:96px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:40px; margin-bottom:52px; flex-wrap:wrap;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--gold-deep); margin-bottom:14px; display:block;
+  }
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
+  .section-head p{color:var(--text-soft); max-width:420px; font-size:15px; line-height:1.6;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--white); border-bottom:1px solid var(--line);}
+  .about-grid{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:center;
+  }
+  .about-copy p{color:var(--text-soft); line-height:1.75; font-size:15.5px; margin:0 0 16px;}
+  .about-copy p.big{
+    font-family:'Fraunces',serif; font-size:1.35rem; color:var(--ink); font-weight:500;
+    line-height:1.5; margin-bottom:22px;
+  }
+  .ledger{
+    border:1px solid var(--line); background:var(--paper);
+    padding:8px 0;
+  }
+  .ledger-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 24px; border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row .k{color:var(--text-soft);}
+  .ledger-row .v{font-family:'IBM Plex Mono',monospace; font-weight:600; color:var(--ink); text-align:right;}
+
+  /* ---------- COURSES ---------- */
+  .courses{background:var(--paper);}
+  .course-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:26px;
+  }
+  .course-card{
+    background:var(--white); border:1px solid var(--line);
+    display:flex; flex-direction:column; overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .course-card:hover{transform:translateY(-5px); box-shadow:0 18px 34px rgba(20,33,61,.12);}
+  .course-media{position:relative; height:190px; overflow:hidden;}
+  .course-media img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .course-card:hover .course-media img{transform:scale(1.06);}
+  .course-code{
+    position:absolute; top:14px; left:14px;
+    background:rgba(20,33,61,.88); color:var(--gold);
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.1em;
+    padding:5px 10px; border-radius:2px;
+  }
+  .course-body{padding:22px 24px 26px; display:flex; flex-direction:column; flex:1;}
+  .course-body h3{font-size:1.28rem; margin-bottom:10px;}
+  .course-body p{color:var(--text-soft); font-size:14.3px; line-height:1.65; flex:1; margin:0 0 16px;}
+  .course-meta{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--text-soft);
+  }
+  .course-meta .lvl{font-weight:600; color:var(--ink);}
+
+  /* ---------- WHY US ---------- */
+  .why{background:var(--ink); color:#fff;}
+  .why .section-head h2, .why .section-head p{color:#fff;}
+  .why .section-head p{color:#c3c7d6;}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:rgba(255,255,255,.1);}
+  .why-card{background:var(--ink); padding:34px 26px;}
+  .why-card .num{
+    font-family:'Fraunces',serif; font-size:1.05rem; color:var(--gold); margin-bottom:16px; display:block;
+  }
+  .why-card h3{color:#fff; font-size:1.08rem; margin-bottom:10px; font-family:'Fraunces',serif; font-weight:600;}
+  .why-card p{color:#b7bccb; font-size:13.8px; line-height:1.65; margin:0;}
+
+  /* ---------- LOCATION ---------- */
+  .location{background:var(--white);}
+  .loc-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:0; border:1px solid var(--line);}
+  .loc-info{padding:48px; background:var(--paper);}
+  .loc-info h3{font-size:1.6rem; margin-bottom:18px;}
+  .loc-info p{color:var(--text-soft); line-height:1.7; font-size:15px; margin-bottom:26px;}
+  .loc-list{list-style:none; margin:0; padding:0;}
+  .loc-list li{
+    display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line); font-size:14.5px;
+  }
+  .loc-list li:first-child{border-top:none;}
+  .loc-list .icn{
+    width:34px;height:34px;border-radius:50%; background:var(--ink); color:var(--gold);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:15px;
+  }
+  .loc-list b{display:block; color:var(--ink); margin-bottom:2px;}
+  .loc-list span.sub{color:var(--text-soft);}
+  .map-frame{min-height:420px;}
+  .map-frame iframe{width:100%; height:100%; min-height:420px; border:0; display:block; filter:saturate(.9);}
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{
+    background:var(--gold);
+    padding:56px 0;
+    text-align:center;
+  }
+  .cta-band h2{font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:12px;}
+  .cta-band p{color:#5a4416; margin-bottom:26px; font-size:15px;}
+  .cta-band .btn-ghost{border-color:var(--ink); color:var(--ink);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--chalk-green-deep); color:#cfd4c9; padding:60px 0 26px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.1);}
+  .foot-grid h4{color:#fff; font-family:'Fraunces',serif; font-size:15px; margin-bottom:18px; font-weight:600;}
+  .foot-grid ul{list-style:none; margin:0; padding:0;}
+  .foot-grid li{margin-bottom:10px; font-size:13.8px;}
+  .foot-grid li a:hover{color:var(--gold);}
+  .foot-brand .brand{margin-bottom:14px;}
+  .foot-brand p{font-size:13.8px; line-height:1.65; color:#a9ae9f; max-width:280px;}
+  .foot-bottom{
+    display:flex; justify-content:space-between; padding-top:22px; font-size:12.5px; color:#8b9184; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:920px){
+    nav.links{display:none;}
+    .nav-toggle{display:block; background:none; border:1px solid rgba(255,255,255,.4); color:#fff; padding:8px 12px; border-radius:2px;}
+    .about-grid{grid-template-columns:1fr;}
+    .course-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .loc-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .stat-strip{grid-template-columns:repeat(2,1fr); row-gap:22px;}
+  }
+  @media (max-width:600px){
+    .course-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .section{padding:64px 0;}
+    .loc-info{padding:32px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div class="brand-text">
+        <div class="name">Sums Academy</div>
+        <div class="loc">Larkana · Bakrani</div>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#why">Why Us</a>
+      <a href="#location">Location</a>
+      <a href="#contact" class="btn btn-gold">Enroll Now</a>
+    </nav>
+    <button class="nav-toggle" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Sums Academy · Bakrani, Larkana</div>
+    <h1>Where Larkana's brightest come to <em>learn it properly.</em></h1>
+    <p class="lead">Six subjects, one focused academy. From Computer Science to Physics, our teachers build the fundamentals your child needs — through matric, intermediate, and beyond.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-gold">Book a Free Trial Class</a>
+      <a href="#courses" class="btn btn-ghost">View Courses</a>
+    </div>
+    <div class="stat-strip">
+      <div><div class="num">06</div><div class="lab">Core Subjects Taught</div></div>
+      <div><div class="num">12+</div><div class="lab">Qualified Instructors</div></div>
+      <div><div class="num">1000+</div><div class="lab">Students Guided</div></div>
+      <div><div class="num">Bakrani</div><div class="lab">Larkana, Sindh</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="chalk">
+  <div class="chalk-track" id="chalkTrack">
+    <span>Computer Science</span>
+    <span>English</span>
+    <span>Mathematics</span>
+    <span>General Science</span>
+    <span>Biology</span>
+    <span>Physics</span>
+    <span>Computer Science</span>
+    <span>English</span>
+    <span>Mathematics</span>
+    <span>General Science</span>
+    <span>Biology</span>
+    <span>Physics</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy">
+        <span class="section-head tag" style="margin-bottom:14px;">About the academy</span>
+        <p class="big">Sums Academy was built for one purpose — to give students in Bakrani, Larkana a place to genuinely understand their subjects, not just memorize them for exams.</p>
+        <p>We keep our batches small and our teaching direct. Every class is built around clear concepts, regular practice, and honest feedback — whether a student is preparing for board exams or trying to catch up on a subject that's felt out of reach.</p>
+        <p>Our six departments — Computer, English, Math, Science, Biology, and Physics — work together under one roof, so parents in Bakrani have one trusted address for their child's academic year.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row"><span class="k">Academy</span><span class="v">Sums Academy</span></div>
+        <div class="ledger-row"><span class="k">Location</span><span class="v">Bakrani, Larkana</span></div>
+        <div class="ledger-row"><span class="k">Departments</span><span class="v">06</span></div>
+        <div class="ledger-row"><span class="k">Batch size</span><span class="v">Small groups</span></div>
+        <div class="ledger-row"><span class="k">Levels</span><span class="v">Matric · Inter</span></div>
+        <div class="ledger-row"><span class="k">Medium</span><span class="v">Urdu / English</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Our Departments</span>
+        <h2>Six subjects. One serious academy.</h2>
+      </div>
+      <p>Every course is taught by a dedicated subject instructor, with its own syllabus pace, practice material, and regular assessments.</p>
+    </div>
+
+    <div class="course-grid">
+
+      <div class="course-card">
+        <div class="course-media">
+          <span class="course-code">CS</span>
+          <img src="https://images.unsplash.com/photo-1518932945647-7a1c969f8be2?w=800&q=80&auto=format&fit=crop" alt="Computer course">
+        </div>
+        <div class="course-body">
+          <h3>Computer</h3>
+          <p>From computer fundamentals to programming logic — students learn typing, MS Office, and the basics of coding through hands-on lab sessions.</p>
+          <div class="course-meta"><span>Matric · Inter</span><span class="lvl">Practical Lab</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-media">
+          <span class="course-code">EN</span>
+          <img src="https://images.unsplash.com/photo-1698954634383-eba274a1b1c7?w=800&q=80&auto=format&fit=crop" alt="English course">
+        </div>
+        <div class="course-body">
+          <h3>English</h3>
+          <p>Grammar, comprehension, and essay writing built up systematically — with a strong focus on spoken confidence alongside board-exam preparation.</p>
+          <div class="course-meta"><span>Matric · Inter</span><span class="lvl">Reading & Writing</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-media">
+          <span class="course-code">MA</span>
+          <img src="https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=800&q=80&auto=format&fit=crop" alt="Math course">
+        </div>
+        <div class="course-body">
+          <h3>Mathematics</h3>
+          <p>Algebra, geometry, and calculus taught step by step, with daily problem-solving practice so formulas turn into real understanding.</p>
+          <div class="course-meta"><span>Matric · Inter</span><span class="lvl">Daily Practice</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-media">
+          <span class="course-code">SC</span>
+          <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&q=80&auto=format&fit=crop" alt="Science course">
+        </div>
+        <div class="course-body">
+          <h3>General Science</h3>
+          <p>A foundation course covering core scientific concepts and everyday phenomena — built for students moving toward Biology or Physics.</p>
+          <div class="course-meta"><span>Middle · Matric</span><span class="lvl">Concept-first</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-media">
+          <span class="course-code">BI</span>
+          <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?w=800&q=80&auto=format&fit=crop" alt="Biology course">
+        </div>
+        <div class="course-body">
+          <h3>Biology</h3>
+          <p>From cell structure to human physiology, taught with diagrams, models, and past-paper practice for medical-track students.</p>
+          <div class="course-meta"><span>Matric · Inter</span><span class="lvl">Diagram-based</span></div>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-media">
+          <span class="course-code">PH</span>
+          <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=800&q=80&auto=format&fit=crop" alt="Physics course">
+        </div>
+        <div class="course-body">
+          <h3>Physics</h3>
+          <p>Mechanics, waves, and electricity explained through numericals and simple experiments, built for both understanding and exam speed.</p>
+          <div class="course-meta"><span>Matric · Inter</span><span class="lvl">Numerical-heavy</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Why Families Choose Us</span>
+        <h2>Built for Bakrani's students, not a franchise script.</h2>
+      </div>
+      <p>No two students learn the same way — our approach is built around attention, not volume.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="num">01</span>
+        <h3>Small Batches</h3>
+        <p>Limited seats per class so every student gets checked, corrected, and heard — not just taught.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">02</span>
+        <h3>Subject Specialists</h3>
+        <p>Each of our six departments is led by a teacher who focuses on that subject alone, not a generalist.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">03</span>
+        <h3>Regular Testing</h3>
+        <p>Weekly assessments and progress reports, so parents always know exactly where their child stands.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">04</span>
+        <h3>Local & Accessible</h3>
+        <p>Based right in Bakrani, Larkana — no long commute, with timings built around school hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="tag">Find Us</span>
+        <h2>Visit Sums Academy in Bakrani</h2>
+      </div>
+      <p>Drop by for a walk-through of our classrooms, computer lab, and meet the subject teachers directly.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-info">
+        <h3>Sums Academy</h3>
+        <p>Bakrani, Larkana, Sindh, Pakistan — teaching Computer, English, Math, Science, Biology and Physics to matric and intermediate students.</p>
+        <ul class="loc-list">
+          <li>
+            <span class="icn">📍</span>
+            <span><b>Address</b><span class="sub">Bakrani, Larkana, Sindh, Pakistan</span></span>
+          </li>
+          <li>
+            <span class="icn">🕒</span>
+            <span><b>Class Timings</b><span class="sub">Monday – Saturday, morning & evening batches</span></span>
+          </li>
+          <li>
+            <span class="icn">☎</span>
+            <span><b>Admissions</b><span class="sub">Visit in person or call the academy office</span></span>
+          </li>
+        </ul>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://maps.google.com/maps?q=Bakrani%2C%20Larkana%2C%20Sindh%2C%20Pakistan&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <h2>Admissions are open at Sums Academy, Bakrani.</h2>
+    <p>Reserve a free trial class in any of our six subjects — no obligation.</p>
+    <a href="#location" class="btn btn-ghost">Get Directions & Visit</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div class="brand-text">
+            <div class="name" style="color:#fff;">Sums Academy</div>
+            <div class="loc" style="color:#8fae9c;">Larkana · Bakrani</div>
+          </div>
+        </div>
+        <p>A local academy in Bakrani, Larkana teaching Computer, English, Math, Science, Biology, and Physics to matric and intermediate students.</p>
+      </div>
+      <div>
+        <h4>Departments</h4>
+        <ul>
+          <li><a href="#courses">Computer</a></li>
+          <li><a href="#courses">English</a></li>
+          <li><a href="#courses">Mathematics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More Subjects</h4>
+        <ul>
+          <li><a href="#courses">General Science</a></li>
+          <li><a href="#courses">Biology</a></li>
+          <li><a href="#courses">Physics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Academy</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Sums Academy, Bakrani — Larkana, Sindh.</span>
+      <span>Built with care for our students.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // duplicate chalk track content isn't needed twice—already duplicated in markup for seamless loop.
+  document.addEventListener('click', function(e){
+    if(e.target.matches('nav.links a')){
+      document.querySelector('.links').classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>
